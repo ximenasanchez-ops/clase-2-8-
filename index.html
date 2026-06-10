@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Clase 2.8</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA, Ciudadanía Digital y Educación</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #29abe2;
+    --celeste: #c5e8fd;
+    --marino: #132c4f;
+    --blanco: #fcfdfe;
+    --azul-suave: #e8f6fe;
+    --texto: #3a5070;
+    --azul-medio: #1a7eb8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--blanco); color: var(--marino); }
+
+  .slides-wrapper { width: 100%; height: 100vh; overflow: hidden; }
+  .slides-track { display: flex; height: 100%; transition: transform 0.6s cubic-bezier(0.77,0,0.175,1); }
+  .slide { min-width: 100%; height: 100%; overflow-y: auto; }
+  .slide-inner {
+    min-height: calc(100% - 60px);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 3.5rem 3rem 5.5rem;
+    max-width: 920px; margin: 0 auto; width: 100%;
+  }
+
+  /* NAV */
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--blanco); border-top: 1.5px solid var(--celeste);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 2rem; z-index: 100; gap: 1rem;
+  }
+  .nav-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600; padding: 9px 22px;
+    border-radius: 100px; cursor: pointer; transition: all 0.2s;
+    min-width: 110px; justify-content: center;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-center { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .slide-title-nav { font-size: 0.78rem; font-weight: 600; color: var(--azul); text-align: center; }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--celeste); cursor: pointer; border: none; padding: 0; transition: all 0.25s; }
+  .dot.active { background: var(--azul); width: 22px; border-radius: 100px; }
+  .prog-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--azul); z-index: 200; transition: width 0.4s ease; }
+
+  /* TIPOGRAFÍA */
+  .slide-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--azul); margin-bottom: 1.25rem;
+  }
+  .slide-label::before { content: ''; width: 28px; height: 2px; background: var(--azul); border-radius: 2px; display: block; }
+  .slide-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.9rem,4vw,2.9rem); color: var(--marino); line-height: 1.15; margin-bottom: 1.25rem; }
+  .slide-title em { color: var(--azul); font-style: italic; }
+  .lead { font-size: 1.05rem; line-height: 1.85; color: var(--texto); margin-bottom: 1.25rem; }
+  .lead strong { color: var(--marino); font-weight: 600; }
+
+  /* instrucción */
+  .instr {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--azul-suave); border: 1.5px solid var(--celeste);
+    border-radius: 12px; padding: 0.75rem 1.25rem;
+    font-size: 0.85rem; color: var(--texto); margin-bottom: 1.5rem;
+  }
+
+  /* reset btn */
+  .reset-btn {
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    color: var(--texto); font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 600; padding: 7px 18px;
+    border-radius: 100px; cursor: pointer; transition: all 0.2s; margin-top: 0.9rem; display: inline-block;
+  }
+  .reset-btn:hover { border-color: var(--azul); color: var(--azul); }
+
+  /* ===== PORTADA ===== */
+  .s0 { background: var(--azul-suave); }
+  .portada-tag {
+    display: inline-block; background: var(--celeste); color: var(--azul-medio);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 100px; border: 1px solid rgba(41,171,226,0.3); margin-bottom: 2rem;
+  }
+  .portada-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem,5vw,4rem); color: var(--marino); line-height: 1.08; margin-bottom: 1.5rem; }
+  .portada-title em { color: var(--azul); font-style: italic; }
+  .portada-sub { font-size: 1.05rem; color: var(--texto); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; }
+  .portada-toc { display: flex; flex-direction: column; gap: 10px; }
+  .toc-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    border-radius: 12px; padding: 0.75rem 1.1rem;
+    cursor: pointer; transition: all 0.2s; text-align: left;
+  }
+  .toc-item:hover { border-color: var(--azul); background: var(--celeste); }
+  .toc-num {
+    font-size: 0.68rem; font-weight: 700; color: var(--azul-medio);
+    background: var(--celeste); min-width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s;
+  }
+  .toc-item:hover .toc-num { background: var(--azul); color: #fff; }
+  .toc-text { font-size: 0.88rem; font-weight: 500; color: var(--marino); }
+  .toc-badge {
+    margin-left: auto; font-size: 0.7rem; font-weight: 700;
+    background: var(--azul-suave); color: var(--azul-medio);
+    border: 1px solid rgba(41,171,226,0.3); padding: 3px 10px; border-radius: 100px; white-space: nowrap;
+  }
+
+  /* ===== SLIDE 1: FLIP CARDS — desafíos ===== */
+  .s1 { background: var(--blanco); }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px,1fr)); gap: 14px; }
+  .flip-card { perspective: 900px; height: 200px; cursor: pointer; }
+  .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.55s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d; }
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; inset: 0; border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1rem; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .flip-front { background: var(--azul-suave); border: 1.5px solid var(--celeste); }
+  .flip-front:hover { border-color: var(--azul); }
+  .flip-back { background: var(--azul); border: 1.5px solid var(--azul); transform: rotateY(180deg); }
+  .flip-icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
+  .flip-front-title { font-family: 'DM Serif Display', serif; font-size: 0.95rem; color: var(--marino); line-height: 1.3; }
+  .flip-hint { font-size: 0.68rem; color: var(--azul); margin-top: 0.35rem; font-weight: 600; }
+  .flip-back p { font-size: 0.8rem; color: #fff; line-height: 1.6; }
+
+  /* ===== SLIDE 2: DRAG — alfabetización ===== */
+  .s2 { background: var(--azul-suave); }
+  .drag-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; }
+  @media(max-width:580px){ .drag-layout { grid-template-columns: 1fr; } }
+  .pool-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--texto); margin-bottom: 8px; }
+  .chip-pool { display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+  .chip {
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-size: 0.85rem; font-weight: 500;
+    padding: 9px 14px; border-radius: 12px; cursor: grab;
+    user-select: none; transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--azul); background: var(--celeste); }
+  .chip.dragging { opacity: 0.3; }
+  .chip.placed { background: var(--azul); color: #fff; border-color: var(--azul); cursor: default; }
+  .chip.wrong-flash { background: #fde8e8; border-color: #f5a0a0; }
+  .drop-cols { display: flex; flex-direction: column; gap: 10px; }
+  .drop-col-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--texto); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .drop-zone {
+    min-height: 56px; border: 2px dashed var(--celeste);
+    border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+    background: var(--blanco); transition: all 0.2s;
+    font-size: 0.78rem; color: rgba(58,80,112,0.35);
+  }
+  .drop-zone.over { border-color: var(--azul); background: rgba(41,171,226,0.05); }
+  .drag-feedback { margin-top: 0.75rem; font-size: 0.88rem; font-weight: 600; color: var(--azul); min-height: 1.4rem; }
+
+  /* ===== SLIDE 3: QUIZ ===== */
+  .s3 { background: var(--blanco); }
+  .quiz-box {
+    background: var(--azul-suave); border: 1.5px solid var(--celeste);
+    border-radius: 18px; padding: 1.5rem;
+  }
+  .quiz-q { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--marino); margin-bottom: 1rem; line-height: 1.4; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; padding: 10px 16px; border-radius: 12px;
+    cursor: pointer; text-align: left; transition: all 0.2s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--azul); background: var(--celeste); }
+  .quiz-opt.ok { background: #edfaf4; border-color: #5ecb9e; color: #0a6b45; font-weight: 600; }
+  .quiz-opt.ko { background: #fef2f2; border-color: #f5a0a0; color: #8b2020; }
+  .quiz-fb { margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.65; min-height: 1.5rem; padding: 0.5rem 0.75rem; border-radius: 10px; }
+  .quiz-fb.ok { background: #edfaf4; color: #0a6b45; }
+  .quiz-fb.ko { background: #fef2f2; color: #8b2020; }
+  .quiz-nav { display: flex; align-items: center; gap: 12px; margin-top: 0.9rem; }
+  .quiz-counter { font-size: 0.8rem; color: var(--texto); }
+  .qnav-btn {
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 600; padding: 6px 16px;
+    border-radius: 100px; cursor: pointer; transition: all 0.2s;
+  }
+  .qnav-btn:hover:not(:disabled) { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .qnav-btn:disabled { opacity: 0.3; cursor: default; }
+
+  /* ===== SLIDE 4: SORT — rol de la escuela ===== */
+  .s4 { background: var(--azul-suave); }
+  .sort-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media(max-width:580px){ .sort-layout { grid-template-columns: 1fr; } }
+  .sort-source { display: flex; flex-direction: column; gap: 8px; min-height: 80px; }
+  .sort-chip {
+    background: var(--blanco); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-size: 0.84rem; font-weight: 500;
+    padding: 9px 13px; border-radius: 12px; cursor: grab;
+    user-select: none; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+  }
+  .sort-chip:hover { border-color: var(--azul); background: var(--celeste); }
+  .sort-chip.dragging { opacity: 0.3; }
+  .sort-chip.correct { background: #edfaf4; border-color: #5ecb9e; color: #0a6b45; cursor: default; }
+  .sort-chip.wrong-anim { background: #fde8e8; border-color: #f5a0a0; }
+  .sort-targets { display: flex; flex-direction: column; gap: 12px; }
+  .sort-zone-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--texto); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .sort-zone {
+    min-height: 70px; border: 2px dashed var(--celeste);
+    border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+    background: var(--blanco); transition: all 0.2s;
+    font-size: 0.78rem; color: rgba(58,80,112,0.35);
+  }
+  .sort-zone.over { border-color: var(--azul); background: rgba(41,171,226,0.05); }
+  .sort-feedback { margin-top: 0.75rem; font-size: 0.88rem; font-weight: 600; color: var(--azul); min-height: 1.4rem; }
+
+  /* ===== SLIDE 5: CIERRE ===== */
+  .s5 { background: var(--blanco); }
+  .s5 .slide-inner { align-items: center; text-align: center; }
+  .cierre-deco { width: 56px; height: 4px; background: var(--azul); border-radius: 2px; margin: 0 auto 2.5rem; }
+  .cierre-quote { font-family: 'DM Serif Display', serif; font-size: clamp(1.4rem,3.2vw,2.2rem); color: var(--marino); max-width: 680px; line-height: 1.35; margin-bottom: 1.5rem; }
+  .cierre-quote em { color: var(--azul); font-style: italic; }
+  .cierre-sub { font-size: 1rem; color: var(--texto); max-width: 480px; line-height: 1.75; margin-bottom: 2rem; }
+  .score-box {
+    background: var(--azul-suave); border: 1.5px solid var(--celeste);
+    border-radius: 14px; padding: 0.9rem 1.5rem; margin-bottom: 1.5rem;
+    font-size: 0.88rem; color: var(--texto);
+  }
+  .score-box strong { color: var(--azul); font-size: 1.05rem; }
+  .cierre-restart {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--azul-suave); border: 1.5px solid var(--celeste);
+    color: var(--marino); font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600; padding: 10px 24px;
+    border-radius: 100px; cursor: pointer; transition: all 0.2s;
+  }
+  .cierre-restart:hover { background: var(--azul); border-color: var(--azul); color: #fff; }
+
+  @media(max-width:640px){
+    .slide-inner { padding: 2rem 1.5rem 5rem; }
+    .nav-bar { padding: 0.75rem 1rem; }
+    .nav-btn { min-width: 80px; padding: 8px 14px; font-size: 0.8rem; }
+    .slide-title-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="prog-bar" id="progBar"></div>
+<div class="slides-wrapper">
+<div class="slides-track" id="slidesTrack">
+
+<!-- ===== PORTADA ===== -->
+<div class="slide s0">
+  <div class="slide-inner">
+    <div class="portada-tag">Módulo Interactivo</div>
+    <h1 class="portada-title"><em>IA,</em> ciudadanía digital y educación</h1>
+    <p class="portada-sub">La inteligencia artificial transforma las formas de enseñar, aprender y convivir. Explorá estos desafíos a través de actividades que invitan a pensar críticamente.</p>
+    <div class="portada-toc">
+      <button class="toc-item" onclick="goTo(1)"><span class="toc-num">1</span><span class="toc-text">Desafíos de la IA en la educación</span><span class="toc-badge">🔄 Flip cards</span></button>
+      <button class="toc-item" onclick="goTo(2)"><span class="toc-num">2</span><span class="toc-text">Alfabetización digital crítica</span><span class="toc-badge">↔ Arrastrá</span></button>
+      <button class="toc-item" onclick="goTo(3)"><span class="toc-num">3</span><span class="toc-text">IA y ciudadanía: ¿qué sabés?</span><span class="toc-badge">❓ Quiz</span></button>
+      <button class="toc-item" onclick="goTo(4)"><span class="toc-num">4</span><span class="toc-text">El rol de la escuela</span><span class="toc-badge">↔ Ordenar</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 1: FLIP CARDS — desafíos ===== -->
+<div class="slide s1">
+  <div class="slide-inner">
+    <div class="slide-label">Actividad 1 — flip cards</div>
+    <h2 class="slide-title">¿Cuáles son los <em>desafíos</em> que plantea la IA en educación?</h2>
+    <p class="lead">La IA transforma profundamente las formas tradicionales de enseñar, aprender y evaluar. Girá cada tarjeta para entender cómo impacta cada dimensión.</p>
+    <div class="instr"><span>🔄</span> Hacé clic en cada tarjeta para ver el reverso.</div>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">📝</div><div class="flip-front-title">Enseñar y evaluar</div><div class="flip-hint">tocá para girar</div></div>
+          <div class="flip-back"><p>Las herramientas generativas producen textos y respuestas en segundos. Esto obliga a repensar qué, cómo y para qué evaluamos en la escuela.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">👤</div><div class="flip-front-title">Identidad y privacidad</div><div class="flip-hint">tocá para girar</div></div>
+          <div class="flip-back"><p>Fotografías, comentarios y publicaciones configuran huellas digitales permanentes. La IA amplifica la circulación de esa información sin que los usuarios lo controlen.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">📣</div><div class="flip-front-title">Desinformación</div><div class="flip-hint">tocá para girar</div></div>
+          <div class="flip-back"><p>Los algoritmos potencian la viralización de contenidos, incluyendo mensajes violentos, discriminatorios o engañosos. Verificar información es hoy una competencia clave.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">🔍</div><div class="flip-front-title">Sesgos algorítmicos</div><div class="flip-hint">tocá para girar</div></div>
+          <div class="flip-back"><p>Los sistemas de IA aprenden de datos históricos que contienen desigualdades. Esto puede reproducir y amplificar sesgos de género, raza, clase u origen cultural.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">💬</div><div class="flip-front-title">Violencia digital</div><div class="flip-hint">tocá para girar</div></div>
+          <div class="flip-back"><p>La cultura digital juvenil incluye dinámicas de exposición constante y presión social. La IA puede amplificar situaciones de acoso, manipulación y pérdida de privacidad.</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">🏫</div><div class="flip-front-title">El lugar de la escuela</div><div class="flip-hint">tocá para girar</div></div>
+          <div class="flip-back"><p>La escuela no puede responder solo desde la prohibición. Necesita construir espacios donde se comprenda críticamente cómo funcionan plataformas, algoritmos e IA.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 2: DRAG — alfabetización crítica ===== -->
+<div class="slide s2">
+  <div class="slide-inner">
+    <div class="slide-label">Actividad 2 — arrastrá</div>
+    <h2 class="slide-title">¿Qué implica la <em>alfabetización digital crítica</em>?</h2>
+    <p class="lead">La alfabetización digital crítica va mucho más allá de usar herramientas. Clasificá cada competencia según si forma parte de un uso <strong>crítico</strong> o de un uso <strong>básico</strong> de la tecnología.</p>
+    <div class="instr"><span>↔️</span> Arrastrá cada competencia a la columna correcta.</div>
+    <div class="drag-layout">
+      <div>
+        <div class="pool-title">Competencias</div>
+        <div class="chip-pool" id="chipPool">
+          <div class="chip" draggable="true" data-correct="critico" data-id="c1">🧭 Comprender cómo funcionan los algoritmos</div>
+          <div class="chip" draggable="true" data-correct="basico" data-id="c2">📱 Abrir una aplicación</div>
+          <div class="chip" draggable="true" data-correct="critico" data-id="c3">🕵️ Verificar la veracidad de contenidos</div>
+          <div class="chip" draggable="true" data-correct="basico" data-id="c4">📷 Tomar una foto con el celular</div>
+          <div class="chip" draggable="true" data-correct="critico" data-id="c5">🔒 Proteger la privacidad en línea</div>
+          <div class="chip" draggable="true" data-correct="critico" data-id="c6">⚖️ Actuar éticamente en entornos digitales</div>
+          <div class="chip" draggable="true" data-correct="basico" data-id="c7">📧 Enviar un correo electrónico</div>
+        </div>
+        <button class="reset-btn" onclick="resetDrag()">↩ Resetear</button>
+      </div>
+      <div class="drop-cols">
+        <div>
+          <div class="drop-col-title">🧠 Uso crítico</div>
+          <div class="drop-zone" id="zone-critico" data-zone="critico">Soltá acá</div>
+        </div>
+        <div>
+          <div class="drop-col-title">🖱️ Uso básico</div>
+          <div class="drop-zone" id="zone-basico" data-zone="basico">Soltá acá</div>
+        </div>
+        <div class="drag-feedback" id="dragFeedback"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: QUIZ ===== -->
+<div class="slide s3">
+  <div class="slide-inner">
+    <div class="slide-label">Actividad 3 — quiz</div>
+    <h2 class="slide-title">IA y ciudadanía: <em>¿qué sabés?</em></h2>
+    <p class="lead">Cuatro preguntas sobre los conceptos del módulo. Elegí la respuesta que mejor refleja una comprensión crítica de la IA y la ciudadanía digital.</p>
+    <div class="quiz-box">
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-fb" id="quizFb"></div>
+      <div class="quiz-nav">
+        <button class="qnav-btn" id="qPrev" onclick="changeQ(-1)" disabled>← Anterior</button>
+        <span class="quiz-counter" id="qCounter"></span>
+        <button class="qnav-btn" id="qNext" onclick="changeQ(1)">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4: SORT — rol de la escuela ===== -->
+<div class="slide s4">
+  <div class="slide-inner">
+    <div class="slide-label">Actividad 4 — ordenar</div>
+    <h2 class="slide-title">¿Cuál es el <em>rol de la escuela</em> frente a la IA?</h2>
+    <p class="lead">La escuela puede asumir distintos roles ante la IA. Arrastrá cada descripción a la columna que corresponde: ¿es una postura <strong>crítica y pedagógica</strong> o una respuesta <strong>de evitación</strong>?</p>
+    <div class="instr"><span>↔️</span> Arrastrá cada situación a la columna correcta.</div>
+    <div class="sort-layout">
+      <div>
+        <div class="pool-title">Situaciones</div>
+        <div class="sort-source" id="sortSource">
+          <div class="sort-chip" draggable="true" data-correct="pedagogica" data-id="s1">🗣️ Debatir colectivamente cómo funcionan los algoritmos</div>
+          <div class="sort-chip" draggable="true" data-correct="evitacion" data-id="s2">📵 Prohibir el uso de celulares sin explicación</div>
+          <div class="sort-chip" draggable="true" data-correct="pedagogica" data-id="s3">🔍 Enseñar a verificar información antes de compartirla</div>
+          <div class="sort-chip" draggable="true" data-correct="evitacion" data-id="s4">🚫 Ignorar los conflictos digitales que ocurren fuera del aula</div>
+          <div class="sort-chip" draggable="true" data-correct="pedagogica" data-id="s5">⚖️ Reflexionar sobre los impactos éticos de la IA generativa</div>
+          <div class="sort-chip" draggable="true" data-correct="evitacion" data-id="s6">😶 No hablar de redes sociales porque "eso no es escolar"</div>
+        </div>
+        <button class="reset-btn" onclick="resetSort()">↩ Resetear</button>
+      </div>
+      <div class="sort-targets">
+        <div>
+          <div class="sort-zone-title">✅ Postura crítica y pedagógica</div>
+          <div class="sort-zone" id="zone-pedagogica" data-zone="pedagogica">Soltá acá</div>
+        </div>
+        <div>
+          <div class="sort-zone-title">⛔ Respuesta de evitación</div>
+          <div class="sort-zone" id="zone-evitacion" data-zone="evitacion">Soltá acá</div>
+        </div>
+        <div class="sort-feedback" id="sortFeedback"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CIERRE ===== -->
+<div class="slide s5">
+  <div class="slide-inner">
+    <div class="cierre-deco"></div>
+    <p class="cierre-quote">Educar en inteligencia artificial implica formar <em>ciudadanía digital crítica</em>, promover pensamiento ético y construir prácticas responsables en entornos digitales.</p>
+    <p class="cierre-sub">La escuela puede convertirse en un espacio donde las tecnologías sean analizadas críticamente y utilizadas desde perspectivas democráticas, responsables y humanas.</p>
+    <div class="score-box">Puntaje del quiz: <strong id="finalScore">—</strong></div>
+    <button class="cierre-restart" onclick="goTo(0)">↩ Volver al inicio</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-btn" id="btnPrev" onclick="prevSlide()" disabled><span>←</span> Anterior</button>
+  <div class="nav-center">
+    <div class="slide-title-nav" id="navTitle">Portada</div>
+    <div class="dots" id="dotsContainer"></div>
+  </div>
+  <button class="nav-btn" id="btnNext" onclick="nextSlide()">Siguiente <span>→</span></button>
+</nav>
+
+<script>
+// ===== SLIDES =====
+const TITLES = ['Portada','Flip cards','Alfabetización','Quiz','Rol de la escuela','Cierre'];
+const track = document.getElementById('slidesTrack');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const navTitle = document.getElementById('navTitle');
+const dotsContainer = document.getElementById('dotsContainer');
+const progBar = document.getElementById('progBar');
+let current = 0; const total = TITLES.length;
+
+TITLES.forEach((_,i) => {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i===0?' active':'');
+  d.onclick = () => goTo(i);
+  dotsContainer.appendChild(d);
+});
+function updateUI() {
+  track.style.transform = `translateX(-${current*100}%)`;
+  btnPrev.disabled = current===0; btnNext.disabled = current===total-1;
+  navTitle.textContent = TITLES[current];
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active',i===current));
+  progBar.style.width = ((current/(total-1))*100)+'%';
+  document.querySelectorAll('.slide')[current].scrollTop = 0;
+  if(current===total-1) updateFinalScore();
+}
+function goTo(n){ current=Math.max(0,Math.min(total-1,n)); updateUI(); }
+function nextSlide(){ goTo(current+1); } function prevSlide(){ goTo(current-1); }
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') nextSlide();
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') prevSlide();
+});
+updateUI();
+
+// ===== DRAG (slide 2) =====
+let dragId=null;
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('dragstart',()=>{ dragId=chip.dataset.id; chip.classList.add('dragging'); });
+  chip.addEventListener('dragend',()=>chip.classList.remove('dragging'));
+});
+document.querySelectorAll('.drop-zone').forEach(zone=>{
+  zone.addEventListener('dragover',e=>{ e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave',()=>zone.classList.remove('over'));
+  zone.addEventListener('drop',e=>{
+    e.preventDefault(); zone.classList.remove('over');
+    const chip=document.querySelector(`.chip[data-id="${dragId}"]`);
+    if(!chip||chip.classList.contains('placed')) return;
+    if(chip.dataset.correct===zone.dataset.zone){
+      zone.appendChild(chip); chip.classList.add('placed');
+      const all=document.querySelectorAll('.chip').length;
+      const placed=document.querySelectorAll('.chip.placed').length;
+      document.getElementById('dragFeedback').textContent = placed===all ? '✅ ¡Clasificaste todas las competencias!' : `✅ ¡Correcto! (${placed}/${all})`;
+    } else {
+      chip.classList.add('wrong-flash');
+      document.getElementById('dragFeedback').textContent='❌ Esa competencia no va ahí. ¡Intentá de nuevo!';
+      setTimeout(()=>{ chip.classList.remove('wrong-flash'); document.getElementById('dragFeedback').textContent=''; },1400);
+    }
+  });
+});
+function resetDrag(){
+  const pool=document.getElementById('chipPool');
+  document.querySelectorAll('.chip').forEach(c=>{ c.classList.remove('placed','wrong-flash','dragging'); pool.appendChild(c); });
+  document.querySelectorAll('.drop-zone').forEach(z=>z.classList.remove('over'));
+  document.getElementById('dragFeedback').textContent='';
+}
+
+// ===== QUIZ (slide 3) =====
+const questions=[
+  { q:'¿Por qué la escuela no puede responder a la IA únicamente desde la prohibición?',
+    opts:[
+      {t:'Porque los estudiantes siempre encontrarán la manera de usar las tecnologías igual.',ok:false,fb:'Aunque esto puede ser cierto, no es el argumento pedagógico central. La clave está en construir comprensión crítica.'},
+      {t:'Porque es necesario construir espacios donde se comprenda críticamente cómo funcionan plataformas y algoritmos.',ok:true,fb:'✅ Correcto. La alfabetización crítica es más efectiva que la prohibición porque forma ciudadanos capaces de tomar decisiones informadas.'},
+      {t:'Porque prohibir tecnologías está legalmente prohibido.',ok:false,fb:'No es una cuestión legal sino pedagógica. El problema de la prohibición es que no desarrolla competencias críticas.'}
+    ]},
+  { q:'¿Qué significa que los algoritmos de redes sociales "no son neutrales"?',
+    opts:[
+      {t:'Que los algoritmos tienen colores y diseños muy llamativos.',ok:false,fb:'La "no neutralidad" no tiene que ver con aspectos visuales sino con las decisiones que toman los algoritmos sobre qué mostrar y a quién.'},
+      {t:'Que priorizan contenidos que generan más interacción, como publicaciones emocionales o polémicas, favoreciendo la viralización de contenidos violentos o falsos.',ok:true,fb:'✅ Exacto. Los algoritmos están diseñados con objetivos económicos concretos (maximizar el tiempo en la plataforma) que producen consecuencias sociales.'},
+      {t:'Que solo muestran contenidos de páginas oficiales y verificadas.',ok:false,fb:'Todo lo contrario: los algoritmos suelen priorizar contenido que genera reacciones intensas, sin importar si es verificado o no.'}
+    ]},
+  { q:'Desde Ada Lovelace hasta Geoffrey Hinton, la historia de la IA muestra que...',
+    opts:[
+      {t:'El desarrollo tecnológico fue siempre lineal y progresivo.',ok:false,fb:'La historia de la IA incluye "inviernos", crisis, debates éticos y momentos de retroceso. No fue un camino recto.'},
+      {t:'Las tecnologías son construcciones humanas atravesadas por debates, tensiones y contextos históricos.',ok:true,fb:'✅ Correcto. Comprender esta historia permite evitar visiones que presentan la IA como una fuerza autónoma o inevitable.'},
+      {t:'Solo los países más ricos contribuyeron al desarrollo de la inteligencia artificial.',ok:false,fb:'Aunque las desigualdades existen, el desarrollo de la IA involucró investigadores de múltiples contextos y la historia es más compleja.'}
+    ]},
+  { q:'¿Qué implica educar en IA desde una perspectiva de ciudadanía digital?',
+    opts:[
+      {t:'Enseñar a los estudiantes a usar herramientas de IA para hacer sus tareas más rápido.',ok:false,fb:'Usar herramientas es solo el nivel más básico. La ciudadanía digital requiere comprensión crítica de cómo funcionan y qué consecuencias producen.'},
+      {t:'Prohibir el acceso a herramientas de IA en la escuela para evitar el plagio.',ok:false,fb:'La prohibición no desarrolla competencias. La educación en IA implica reflexión ética, comprensión crítica y práctica responsable.'},
+      {t:'Formar pensamiento crítico, promover ética tecnológica y construir prácticas responsables en entornos digitales.',ok:true,fb:'✅ Exacto. Esto incluye comprender cómo circula la información, detectar sesgos, proteger la privacidad y actuar éticamente.'}
+    ]}
+];
+let currentQ=0; let qAnswered={}; let qScore=0;
+
+function renderQ(){
+  const q=questions[currentQ];
+  document.getElementById('quizQ').textContent=q.q;
+  const optsDiv=document.getElementById('quizOpts');
+  const fbDiv=document.getElementById('quizFb');
+  fbDiv.textContent=''; fbDiv.className='quiz-fb';
+  optsDiv.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt'; btn.textContent=o.t;
+    const answered=qAnswered[currentQ];
+    if(answered!==undefined){
+      if(i===answered) btn.classList.add(o.ok?'ok':'ko');
+      btn.disabled=true;
+      if(i===answered){ fbDiv.textContent=o.fb; fbDiv.className='quiz-fb '+(o.ok?'ok':'ko'); }
+    } else {
+      btn.onclick=()=>{
+        qAnswered[currentQ]=i;
+        if(o.ok) qScore++;
+        renderQ();
+      };
+    }
+    optsDiv.appendChild(btn);
+  });
+  document.getElementById('qCounter').textContent=`${currentQ+1} / ${questions.length}`;
+  document.getElementById('qPrev').disabled=currentQ===0;
+  document.getElementById('qNext').disabled=currentQ===questions.length-1;
+}
+function changeQ(dir){ currentQ=Math.max(0,Math.min(questions.length-1,currentQ+dir)); renderQ(); }
+function updateFinalScore(){
+  const answered=Object.keys(qAnswered).length;
+  document.getElementById('finalScore').textContent=`${qScore} correctas de ${answered} respondidas`;
+}
+renderQ();
+
+// ===== SORT (slide 4) =====
+let sortDragId=null; let sortCorrect=0; let sortTotal=0;
+document.querySelectorAll('.sort-chip').forEach(chip=>{
+  chip.addEventListener('dragstart',()=>{ sortDragId=chip.dataset.id; chip.classList.add('dragging'); });
+  chip.addEventListener('dragend',()=>chip.classList.remove('dragging'));
+});
+document.querySelectorAll('.sort-zone').forEach(zone=>{
+  zone.addEventListener('dragover',e=>{ e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave',()=>zone.classList.remove('over'));
+  zone.addEventListener('drop',e=>{
+    e.preventDefault(); zone.classList.remove('over');
+    const chip=document.querySelector(`.sort-chip[data-id="${sortDragId}"]`);
+    if(!chip||chip.classList.contains('correct')) return;
+    sortTotal++;
+    if(chip.dataset.correct===zone.dataset.zone){
+      zone.appendChild(chip); chip.classList.add('correct'); sortCorrect++;
+      document.getElementById('sortFeedback').textContent=`✅ ¡Correcto! (${sortCorrect}/${sortTotal})`;
+    } else {
+      chip.classList.add('wrong-anim');
+      document.getElementById('sortFeedback').textContent=`❌ Revisá esa situación. (${sortCorrect}/${sortTotal})`;
+      setTimeout(()=>{ chip.classList.remove('wrong-anim'); document.getElementById('sortSource').appendChild(chip); sortTotal--; },1300);
+    }
+  });
+});
+function resetSort(){
+  const src=document.getElementById('sortSource');
+  document.querySelectorAll('.sort-chip').forEach(c=>{ c.classList.remove('correct','wrong-anim','dragging'); src.appendChild(c); });
+  document.querySelectorAll('.sort-zone').forEach(z=>z.classList.remove('over'));
+  sortCorrect=0; sortTotal=0;
+  document.getElementById('sortFeedback').textContent='';
+}
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
