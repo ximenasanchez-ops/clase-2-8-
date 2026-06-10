@@ -1,15 +1,4 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>Clase 2.8</title>
-    
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -126,7 +115,7 @@
 
   /* ===== SLIDE 1: FLIP CARDS — desafíos ===== */
   .s1 { background: var(--blanco); }
-  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px,1fr)); gap: 14px; }
+  .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .flip-card { perspective: 900px; height: 200px; cursor: pointer; }
   .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.55s cubic-bezier(0.4,0,0.2,1); transform-style: preserve-3d; }
   .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
@@ -602,8 +591,4 @@ function resetSort(){
 }
 </script>
 </body>
-</html>
-    
-  </body>
-  
 </html>
